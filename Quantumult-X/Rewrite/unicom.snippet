@@ -1,0 +1,33 @@
+#!name=中国联通 · 净化与签到（QX 本地版）
+#!desc=中国联通 App 去广告净化 + 签到凭证抓取与每日自动签到（QX 重写本地版）
+#!author=Tag36 / Quantumult X 本地适配
+#!homepage=https://github.com/Tag36/Surge
+#!icon=https://raw.githubusercontent.com/lige47/QuanX-icon-rule/main/icon/03CNSoft/liantong(0).png
+
+# 开屏弹窗拦截
+^https?:\/\/img\.client\.10010\.com\/homepopup\/index\.html(\?.*)?$ url reject
+
+# 签到/客服 Tab 图标本地替换
+^https?:\/\/img\.client\.10010\.com\/unicompure\/tab_sign_unsel\.png(\?.*)?$ url echo-response image/png echo-response unicom_tab_sign_unsel.png
+^https?:\/\/img\.client\.10010\.com\/unicompure\/tab_sign_sel\.png(\?.*)?$ url echo-response image/png echo-response unicom_tab_sign_sel.png
+
+# 净化设置面板接口（echo-response，直接返回 JSON）
+^https?:\/\/img\.client\.10010\.com\/unicompure\/(save|reset|clear_sign)(\?|$) url script-echo-response unicom-qx.js
+
+# 首页 / 我的页面 HTML 净化
+^https?:\/\/img\.client\.10010\.com\/(homejingxuan12|myinfo12)\/index\.html(\?|$) url script-response-body unicom-qx.js
+
+# App 接口净化（按模块拆分，避免单条正则过长）
+^https?:\/\/m\.client\.10010\.com\/mobileService\/(customer\/(accountListData|getclientconfig)\.htm|activity\/homePopUpActivityNew\.htm)(\?|$) url script-response-body unicom-qx.js
+^https?:\/\/m\.client\.10010\.com\/(clientIndex\/api\/v1\/index\/(queryIndexCfig|queryIndexExclusiveOffers|queryOMO|queryIndexWaterfall)\/|clientIndex\/homefusion\/fuInter(\?|$)|clientIndex\/v1\/api\/(navHome|query517Active|serviceReminder)(\?|$)) url script-response-body unicom-qx.js
+^https?:\/\/m\.client\.10010\.com\/(mobileserviceNine\/api\/v1\/(index\/queryCfig|homeService\/getServiceHomeMarketingBits)(\?|$)|mobileserviceimportant\/customer\/querySmartServicekhd\.htm(\?|$)|getDataFromService\?.*methodType=topAdGet|search_service\/search\/searchScrollWord(\?|$)) url script-response-body unicom-qx.js
+^https?:\/\/m\.client\.10010\.com\/clientMyPage\/v1\/api\/(getMyUnicomDate|newUserInfo|precisionKeyAndActivity|myPoints|aggregateFloorConfig|getDeviceInfo|myColorfulRingtone|myRecommend|copywritingAdvertisement|myWallet)(\?|$) url script-response-body unicom-qx.js
+^https?:\/\/activity\.10010\.com\/activityRecharge2026\/pop\/queryPopInfo(\?|$) url script-response-body unicom-qx.js
+
+# 签到凭证抓取：登录态 / 话费红包（需要读取请求体）
+^https?:\/\/(loginxx\.10010\.com\/mobileService\/onLine\.htm|act\.10010\.com\/SigninApp\/convert\/getTelephone)(\?|$) url script-request-body unicom-sign-qx.js
+
+# 签到凭证抓取：积分 / 连签状态（GET，读取请求头 Cookie）
+^https?:\/\/activity\.10010\.com\/sixPalaceGridTurntableLottery\/signin\/(getIntegral|getContinuous)(\?|$) url script-request-header unicom-sign-qx.js
+
+hostname = m.client.10010.com, img.client.10010.com, activity.10010.com, act.10010.com, loginxx.10010.com
