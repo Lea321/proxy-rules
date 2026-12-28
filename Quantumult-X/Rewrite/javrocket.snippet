@@ -1,0 +1,10 @@
+#!name=JavRocket 播放配置拦截
+#!desc=拦截 javrocket 的 avplayground_config.json 播放配置请求
+#!author=minis
+#!homepage=
+#!icon=play.slash.fill
+
+# JavRocket 播放配置
+^https?:\/\/www\.javrocket\.top\/avplayground_config\.json url reject-200
+
+hostname = www.javrocket.top
