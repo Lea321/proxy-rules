@@ -5,7 +5,7 @@
 ## 目录结构
 
 ```
-Quantumult X/
+Quantumult-X/
 ├── Rules/      # 分流规则（filter_local / 远程规则）
 └── Rewrite/    # 复写规则（rewrite_local / 重写）
 
@@ -18,5 +18,5 @@ Loon/
 
 - 规则均为个人自用整理，按服务分类存放。
 - 订阅方式：使用对应文件的 Raw 链接，例如
-  `https://raw.githubusercontent.com/Lea321/proxy-rules/main/Quantumult%20X/Rules/xxx.list`
+  `https://raw.githubusercontent.com/Lea321/proxy-rules/main/Quantumult-X/Rules/xxx.list`
 - 新增内容请放进对应平台的对应目录，并注明来源。
