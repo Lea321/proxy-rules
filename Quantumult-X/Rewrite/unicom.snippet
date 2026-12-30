@@ -1,33 +1,50 @@
-#!name=中国联通 · 净化与签到（QX 远程版）
-#!desc=中国联通 App 去广告净化 + 签到凭证抓取与每日自动签到（QX 重写远程版）
-#!author=Tag36 / Quantumult X 本地适配
-#!homepage=https://github.com/Tag36/Surge
-#!icon=https://raw.githubusercontent.com/lige47/QuanX-icon-rule/main/icon/03CNSoft/liantong(0).png
+// ==UserScript==
+// @ScriptName        中国联通 · 净化与签到[QX 远程版]
+// @Author            Tag36 / Quantumult X 适配
+// @UpdateTime        2026-12-30
+// @Attention         中国联通 App 去广告净化 + 签到凭证抓取与每日自动签到；需开启重写与 MITM
+// @Suitable          Quantumult X（rewrite_remote 远程引用）
+// @Contributors      Tag36
+// @Version           V1.0.0
+// @ScriptURL         https://raw.githubusercontent.com/Lea321/proxy-rules/main/Quantumult-X/Rewrite/unicom.snippet
+// ==/UserScript==
 
-# 开屏弹窗拦截
+# 𝐐𝐮𝐚𝐧𝐭𝐮𝐦𝐮𝐥𝐭 𝐗 𝐑𝐞𝐰𝐫𝐢𝐭𝐞 𝐂𝐨𝐧𝐟𝐢𝐠𝐮𝐫𝐚𝐭𝐢𝐨𝐧
+# 写法参考 ddgksf2013/Rewrite 的 WeiboAds.conf：域名过滤、hostname 与重写规则统一放在同一个远程文件
+# 脚本与图标已放在本仓库 Scripts/，远程引用即可，无需本地文件
+# 需在 QX 中开启重写并信任 MITM 证书；自动签到任务见 QX.conf [task_local]
+
+hostname = m.client.10010.com, img.client.10010.com, activity.10010.com, act.10010.com, loginxx.10010.com
+
+
+# > 联通_广告域名拦截
+host, smartad.10010.com, reject
+host, playback.newbuy.chinaunicom.cn, reject
+
+# ======= 联通 App 净化 ======= #
+# > 联通_开屏弹窗拦截
 ^https?:\/\/img\.client\.10010\.com\/homepopup\/index\.html(\?.*)?$ url reject
 
-# 签到/客服 Tab 图标替换（远程脚本内嵌 PNG）
+# > 联通_签到 Tab 图标替换（远程脚本内嵌 PNG）
 ^https?:\/\/img\.client\.10010\.com\/unicompure\/tab_sign_unsel\.png(\?.*)?$ url script-echo-response https://raw.githubusercontent.com/Lea321/proxy-rules/main/Quantumult-X/Scripts/unicom-tab-icons-qx.js
 ^https?:\/\/img\.client\.10010\.com\/unicompure\/tab_sign_sel\.png(\?.*)?$ url script-echo-response https://raw.githubusercontent.com/Lea321/proxy-rules/main/Quantumult-X/Scripts/unicom-tab-icons-qx.js
 
-# 净化设置面板接口（echo-response，直接返回 JSON）
+# > 联通_净化设置面板接口（echo-response，直接返回 JSON）
 ^https?:\/\/img\.client\.10010\.com\/unicompure\/(save|reset|clear_sign)(\?|$) url script-echo-response https://raw.githubusercontent.com/Lea321/proxy-rules/main/Quantumult-X/Scripts/unicom-qx.js
 
-# 首页 / 我的页面 HTML 净化
+# > 联通_首页 / 我的页面 HTML 净化
 ^https?:\/\/img\.client\.10010\.com\/(homejingxuan12|myinfo12)\/index\.html(\?|$) url script-response-body https://raw.githubusercontent.com/Lea321/proxy-rules/main/Quantumult-X/Scripts/unicom-qx.js
 
-# App 接口净化（按模块拆分，避免单条正则过长）
+# > 联通_App 接口净化（按模块拆分，避免单条正则过长）
 ^https?:\/\/m\.client\.10010\.com\/mobileService\/(customer\/(accountListData|getclientconfig)\.htm|activity\/homePopUpActivityNew\.htm)(\?|$) url script-response-body https://raw.githubusercontent.com/Lea321/proxy-rules/main/Quantumult-X/Scripts/unicom-qx.js
 ^https?:\/\/m\.client\.10010\.com\/(clientIndex\/api\/v1\/index\/(queryIndexCfig|queryIndexExclusiveOffers|queryOMO|queryIndexWaterfall)\/|clientIndex\/homefusion\/fuInter(\?|$)|clientIndex\/v1\/api\/(navHome|query517Active|serviceReminder)(\?|$)) url script-response-body https://raw.githubusercontent.com/Lea321/proxy-rules/main/Quantumult-X/Scripts/unicom-qx.js
 ^https?:\/\/m\.client\.10010\.com\/(mobileserviceNine\/api\/v1\/(index\/queryCfig|homeService\/getServiceHomeMarketingBits)(\?|$)|mobileserviceimportant\/customer\/querySmartServicekhd\.htm(\?|$)|getDataFromService\?.*methodType=topAdGet|search_service\/search\/searchScrollWord(\?|$)) url script-response-body https://raw.githubusercontent.com/Lea321/proxy-rules/main/Quantumult-X/Scripts/unicom-qx.js
 ^https?:\/\/m\.client\.10010\.com\/clientMyPage\/v1\/api\/(getMyUnicomDate|newUserInfo|precisionKeyAndActivity|myPoints|aggregateFloorConfig|getDeviceInfo|myColorfulRingtone|myRecommend|copywritingAdvertisement|myWallet)(\?|$) url script-response-body https://raw.githubusercontent.com/Lea321/proxy-rules/main/Quantumult-X/Scripts/unicom-qx.js
 ^https?:\/\/activity\.10010\.com\/activityRecharge2026\/pop\/queryPopInfo(\?|$) url script-response-body https://raw.githubusercontent.com/Lea321/proxy-rules/main/Quantumult-X/Scripts/unicom-qx.js
 
-# 签到凭证抓取：登录态 / 话费红包（需要读取请求体）
+# ======= 签到凭证抓取 ======= #
+# > 联通_登录态 / 话费红包（需要读取请求体）
 ^https?:\/\/(loginxx\.10010\.com\/mobileService\/onLine\.htm|act\.10010\.com\/SigninApp\/convert\/getTelephone)(\?|$) url script-request-body https://raw.githubusercontent.com/Lea321/proxy-rules/main/Quantumult-X/Scripts/unicom-sign-qx.js
 
-# 签到凭证抓取：积分 / 连签状态（GET，读取请求头 Cookie）
+# > 联通_积分 / 连签状态（GET，读取请求头 Cookie）
 ^https?:\/\/activity\.10010\.com\/sixPalaceGridTurntableLottery\/signin\/(getIntegral|getContinuous)(\?|$) url script-request-header https://raw.githubusercontent.com/Lea321/proxy-rules/main/Quantumult-X/Scripts/unicom-sign-qx.js
-
-hostname = m.client.10010.com, img.client.10010.com, activity.10010.com, act.10010.com, loginxx.10010.com
